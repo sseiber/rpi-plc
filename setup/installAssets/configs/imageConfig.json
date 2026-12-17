@@ -1,4 +1,5 @@
 {
-    "arch": "<flavor e.g. amd64>",
+    "dockerfile": "deploy/docker/Dockerfile",
+    "arch": "<platform list e.g. linux/amd64,linux/arm64>",
     "imageName": "<container-registry>/<container-name>"
 }

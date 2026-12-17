@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build-and-lint:
+    runs-on: ubuntu-latest
+    # Same base as the Dockerfile's build stage, on purpose. node-libgpiod 0.5.3
+    # targets libgpiod v1; Ubuntu 24.04 ships v2, whose API dropped gpiod_line and
+    # gpiod_line_bulk, so `npm ci` cannot compile the addon on the bare runner.
+    # Bookworm has libgpiod 1.6.3, so building here matches what the image does.
+    container: node:24-bookworm
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends build-essential python3 libgpiod-dev
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Lint
+        run: npm run lint
+
+  # Separate job: the node container has no docker CLI, and this needs none of the
+  # build toolchain.
+  validate-stack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compose file is valid
+        run: docker compose -f deploy/compose/docker-compose.yml config -q

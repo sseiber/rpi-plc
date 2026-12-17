@@ -83,10 +83,8 @@ export class RpiPlcService {
         this.server.log.info({ tags: [ServiceName] }, `RpiPlc request for observe targets:\n${JSON.stringify(observeRequest.observeTargets, null, 4)})}`);
 
         try {
-            let message;
-
             response.succeeded = this.plcController.observe(observeRequest.observeTargets);
-            response.message = message ?? `RpiPlc request was processed with result succeeded=${response.succeeded}`;
+            response.message = `RpiPlc request was processed with result succeeded=${response.succeeded}`;
 
             this.server.log.info({ tags: [ServiceName] }, response.message);
         }
@@ -114,22 +112,32 @@ export class RpiPlcService {
             let message;
 
             switch (controlRequest.action) {
-                case ControlRequestAction.IndicatorLight:
+                case ControlRequestAction.IndicatorLight: {
                     response.succeeded = this.plcController.indicatorLightControl(controlRequest.data as IIndicatorLightAction);
                     break;
+                }
 
-                case ControlRequestAction.IndicatorMode:
+                case ControlRequestAction.IndicatorMode: {
                     response.succeeded = this.plcController.indicatorLightModeControl(controlRequest.data as IIndicatorLightModeAction);
                     break;
+                }
 
-                case ControlRequestAction.TfMeasurement:
-                    await this.plcController.tfMeasurementControl(controlRequest.data as ITfMeasurementAction);
-                    response.message = `Plc distance measurement started...`;
+                case ControlRequestAction.TfMeasurement: {
+                    // Only a Single measurement resolves with a distance
+                    const distance = await this.plcController.tfMeasurementControl(controlRequest.data as ITfMeasurementAction);
+                    if (distance !== undefined) {
+                        message = `RpiPlc distance measurement: ${distance}cm`;
+                        response.data = {
+                            distance
+                        };
+                    }
                     break;
+                }
 
-                default:
+                default: {
                     message = `RpiPlc request is not recognized`;
                     break;
+                }
             }
 
             response.message = message ?? `RpiPlc request was processed with result succeeded=${response.succeeded}`;

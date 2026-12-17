@@ -92,7 +92,7 @@ const nliRouter: FastifyPluginAsync<IRpiPlcRouteOptions> = async (fastifyInstanc
             catch (ex) {
                 fastifyInstance.log.error({ tags: [RouteName] }, `Registering RpiPlc routes failed: ${exMessage(ex)}`);
 
-                return reject(ex as Error);
+                return reject(ex);
             }
         });
     }, options);

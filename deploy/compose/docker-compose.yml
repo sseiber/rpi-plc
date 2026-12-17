@@ -1,0 +1,56 @@
+# RPi PLC edge stack. Portainer's Edge Stack reads this file from Git; values
+# come from the .env beside it (see deploy/docs/portainer-stack-runbook.md).
+#
+# No secrets belong here or in .env. If this service ever needs one, pass it through
+# the deploy webhook's URL query params rather than Portainer's UI, so it survives a
+# redeploy - the runbook covers the pattern.
+services:
+  rpi-plc:
+    image: ghcr.io/sseiber/rpi-plc:${IMAGE_TAG:-latest}
+    container_name: rpi-plc
+    restart: unless-stopped
+    # node-libgpiod opens /dev/gpiochip0 directly. privileged is the simple path on a
+    # single-purpose appliance; the device list below is what actually gets used.
+    privileged: true
+    devices:
+      - /dev/gpiochip0:/dev/gpiochip0 # indicator light pins
+      - ${TFLUNA_SERIAL:?set in .env}:${TFLUNA_SERIAL:?set in .env} # TF-Luna
+    # No volumes: the service keeps no state and reads no files. Every setting is an
+    # environment variable from the .env beside this file.
+    environment:
+      - NODE_ENV=production
+      - TZ=${TZ:-America/Los_Angeles}
+      - PORT=${PORT:-9092}
+      - LOG_LEVEL=${LOG_LEVEL:-info}
+      # The device settings have no fallback here on purpose. If Portainer ignores the
+      # .env (it does as soon as one stack variable is defined in its UI), the deploy
+      # fails loudly instead of running on values nobody is editing.
+      # Indicator lights (BCM pin numbers)
+      - LIGHT_RED_PIN=${LIGHT_RED_PIN:?set in .env}
+      - LIGHT_YELLOW_PIN=${LIGHT_YELLOW_PIN:?set in .env}
+      - LIGHT_GREEN_PIN=${LIGHT_GREEN_PIN:?set in .env}
+      # TF-Luna: UART, serial settings, and the distances in cm that switch the lights
+      - TFLUNA_SERIAL=${TFLUNA_SERIAL:?set in .env}
+      - TFLUNA_BAUD_RATE=${TFLUNA_BAUD_RATE:?set in .env}
+      - TFLUNA_SAMPLE_RATE=${TFLUNA_SAMPLE_RATE:?set in .env}
+      - TFLUNA_WARNING_DISTANCE=${TFLUNA_WARNING_DISTANCE:?set in .env}
+      - TFLUNA_DANGER_DISTANCE=${TFLUNA_DANGER_DISTANCE:?set in .env}
+      - TFLUNA_AUTO_START=${TFLUNA_AUTO_START:?set in .env}
+    ports:
+      - "${PORT:-9092}:${PORT:-9092}"
+    # The image has no wget or curl, so Node asks its own health route
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://localhost:${PORT:-9092}/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 40s
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" } # cap log growth

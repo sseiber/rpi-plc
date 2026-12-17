@@ -2,7 +2,7 @@ import {
     Transform,
     TransformCallback,
     TransformOptions
-} from 'stream';
+} from 'node:stream';
 import {
     ObserveTarget,
     ActiveObserveTargets,
@@ -55,7 +55,7 @@ export class TFLunaResponseParser extends Transform {
 
     public _transform(chunk: Buffer, _encoding: BufferEncoding, cb: TransformCallback): void {
         let data = Buffer.concat([this.buffer, chunk]);
-        let header;
+        let header: number;
         let length = 0;
         let commandId: number;
         let checksum: number;
@@ -64,51 +64,56 @@ export class TFLunaResponseParser extends Transform {
         while (data.length >= 2) {
             if (Buffer.compare(data.subarray(0, 1), Buffer.from(TFLunaCommandHeader)) === 0) {
                 header = data.readUInt8(0);
-                length = Number(data.readUInt8(1));
-                commandId = Number(data.readUInt8(2));
-                checksum = Number(data.readUInt8(data.length - 1));
+                length = data.readUInt8(1);
+                commandId = data.readUInt8(2);
+                checksum = data.readUInt8(data.length - 1);
 
                 this.tfLog([ModuleName, 'debug'], `hdr: ${header}, len: ${length}, cmd: ${commandId}, chk: ${checksum}`);
 
                 switch (commandId) {
-                    case TFLunaRestoreDefaultSettingsCommand:
+                    case TFLunaRestoreDefaultSettingsCommand: {
                         tfResponse = this.parseRestoreDefaultSettingsResponse(commandId, data);
                         break;
+                    }
 
-                    case TFLunaSaveCurrentSettingsCommand:
+                    case TFLunaSaveCurrentSettingsCommand: {
                         tfResponse = this.parseSaveCurrentSettingsResponse(commandId, data);
                         break;
+                    }
 
-                    case TFLunaSoftResetCommand:
+                    case TFLunaSoftResetCommand: {
                         tfResponse = this.parseSoftResetResponse(commandId, data);
                         break;
+                    }
 
-                    case TFLunaSetBaudRateCommand:
+                    case TFLunaSetBaudRateCommand: {
                         tfResponse = this.parseSetBaudRateResponse(commandId, data);
                         break;
+                    }
 
-                    case TFLunaSetSampleRateCommand:
+                    case TFLunaSetSampleRateCommand: {
                         tfResponse = this.parseSetSampleRateResponse(commandId, data);
                         break;
+                    }
 
-                    case TFLunaGetVersionCommand:
+                    case TFLunaGetVersionCommand: {
                         tfResponse = this.parseGetVersionResponse(commandId, data);
                         break;
+                    }
 
-                    default:
+                    default: {
                         this.tfLog([ModuleName, 'debug'], `Unknown response data returned: ${commandId}`);
                         break;
+                    }
                 }
             }
             else if (Buffer.compare(data.subarray(0, 2), Buffer.from(TFLunaMeasureHeader)) === 0) {
-                header = data.readUInt16BE(0);
+                // The measurement frame's header and trailing checksum are not used
+                // here - parseTriggerResponse re-reads what it needs from the buffer.
                 length = 9;
                 commandId = TFLunaMeasurementCommand;
-                // checksum = data.readUInt8(8);
 
-                if (data && data.length > 0) {
-                    tfResponse = this.parseTriggerResponse(commandId, data);
-                }
+                tfResponse = this.parseTriggerResponse(commandId, data);
             }
 
             this.push(tfResponse);
@@ -201,7 +206,7 @@ export class TFLunaResponseParser extends Transform {
     private parseTriggerResponse(commandId: number, data: Buffer): ITFLunaMeasureResponse {
         const seq = this.measurementSequence++;
         const amp = data.readInt16LE(4);
-        const distCm = (amp <= 100 || amp === 65535) ? 0 : data.readInt16LE(2);
+        const distCm = (amp <= 100 || amp === 65_535) ? 0 : data.readInt16LE(2);
         const tempCt = data.readInt16LE(6);
         const tempC = tempCt ? (tempCt / 8) - 256 : 0;
 

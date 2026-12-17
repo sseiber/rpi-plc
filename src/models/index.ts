@@ -41,33 +41,18 @@ export {
     IServiceReply
 } from './rpiPlcTypes.js';
 
-import ActiveObserveTargetsSchema from './schemas/ActiveObserveTargetsSchema.json' with { type: 'json' };
-import IObserveRequestSchema from './schemas/IObserveRequestSchema.json' with { type: 'json' };
-import IControlRequestSchema from './schemas/IControlRequestSchema.json' with { type: 'json' };
-import ITFLunaStatusSchema from './schemas/ITFLunaStatusSchema.json' with { type: 'json' };
-import ITFLunaResponseSchema from './schemas/ITFLunaResponseSchema.json' with { type: 'json' };
-import ITFLunaRestoreDefaultSettingsResponseSchema from './schemas/ITFLunaRestoreDefaultSettingsResponseSchema.json' with { type: 'json' };
-import ITFLunaSaveCurrentSettingsResponseSchema from './schemas/ITFLunaSaveCurrentSettingsResponseSchema.json' with { type: 'json' };
-import ITFLunaSoftResetResponseSchema from './schemas/ITFLunaSoftResetResponseSchema.json' with { type: 'json' };
-import ITFLunaBaudResponseSchema from './schemas/ITFLunaBaudResponseSchema.json' with { type: 'json' };
-import ITFLunaSampleRateResponseSchema from './schemas/ITFLunaSampleRateResponseSchema.json' with { type: 'json' };
-import ITFLunaVersionResponseSchema from './schemas/ITFLunaVersionResponseSchema.json' with { type: 'json' };
-import IServiceResponseSchema from './schemas/IServiceResponseSchema.json' with { type: 'json' };
-import ITFLunaMeasureResponseSchema from './schemas/ITFLunaMeasureResponseSchema.json' with { type: 'json' };
-import IServiceErrorMessageSchema from './schemas/IServiceErrorMessageSchema.json' with { type: 'json' };
-export {
-    ActiveObserveTargetsSchema,
-    IObserveRequestSchema,
-    IControlRequestSchema,
-    ITFLunaStatusSchema,
-    ITFLunaResponseSchema,
-    ITFLunaRestoreDefaultSettingsResponseSchema,
-    ITFLunaSaveCurrentSettingsResponseSchema,
-    ITFLunaSoftResetResponseSchema,
-    ITFLunaBaudResponseSchema,
-    ITFLunaSampleRateResponseSchema,
-    ITFLunaVersionResponseSchema,
-    ITFLunaMeasureResponseSchema,
-    IServiceResponseSchema,
-    IServiceErrorMessageSchema
-};
+
+export { default as ActiveObserveTargetsSchema } from './schemas/ActiveObserveTargetsSchema.json' with { type: 'json' };
+export { default as IObserveRequestSchema } from './schemas/IObserveRequestSchema.json' with { type: 'json' };
+export { default as IControlRequestSchema } from './schemas/IControlRequestSchema.json' with { type: 'json' };
+export { default as ITFLunaStatusSchema } from './schemas/ITFLunaStatusSchema.json' with { type: 'json' };
+export { default as ITFLunaResponseSchema } from './schemas/ITFLunaResponseSchema.json' with { type: 'json' };
+export { default as ITFLunaRestoreDefaultSettingsResponseSchema } from './schemas/ITFLunaRestoreDefaultSettingsResponseSchema.json' with { type: 'json' };
+export { default as ITFLunaSaveCurrentSettingsResponseSchema } from './schemas/ITFLunaSaveCurrentSettingsResponseSchema.json' with { type: 'json' };
+export { default as ITFLunaSoftResetResponseSchema } from './schemas/ITFLunaSoftResetResponseSchema.json' with { type: 'json' };
+export { default as ITFLunaBaudResponseSchema } from './schemas/ITFLunaBaudResponseSchema.json' with { type: 'json' };
+export { default as ITFLunaSampleRateResponseSchema } from './schemas/ITFLunaSampleRateResponseSchema.json' with { type: 'json' };
+export { default as ITFLunaVersionResponseSchema } from './schemas/ITFLunaVersionResponseSchema.json' with { type: 'json' };
+export { default as IServiceResponseSchema } from './schemas/IServiceResponseSchema.json' with { type: 'json' };
+export { default as ITFLunaMeasureResponseSchema } from './schemas/ITFLunaMeasureResponseSchema.json' with { type: 'json' };
+export { default as IServiceErrorMessageSchema } from './schemas/IServiceErrorMessageSchema.json' with { type: 'json' };
