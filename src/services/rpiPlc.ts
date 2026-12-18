@@ -52,7 +52,6 @@ export class RpiPlcService {
             await plcController.init();
 
             server.log.info({ tags: [ServiceName] }, `Finished initializing PLC controller...`);
-            server.log.info({ tags: [ServiceName] }, `Starting background initialization of OPCUA server...`);
 
             return new RpiPlcService(server, plcController);
         }

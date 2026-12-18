@@ -66,8 +66,6 @@ export class PlcController {
             throw new Error('Failed to initialize BCM2835');
         }
 
-        server.log.info({ tags: [ServiceName] }, `Initializing gpio ${bcm2835.name} - libgpiod version: ${gpioVersion}`);
-
         const indicatorLightRedPin = this.createIndicatorLightPin(bcm2835, plcDeviceConfig.indicatorLightDeviceRed);
         const indicatorLightYellowPin = this.createIndicatorLightPin(bcm2835, plcDeviceConfig.indicatorLightDeviceYellow);
         const indicatorLightGreenPin = this.createIndicatorLightPin(bcm2835, plcDeviceConfig.indicatorLightDeviceGreen);
@@ -141,13 +139,8 @@ export class PlcController {
     }
 
     public async init(): Promise<void> {
-        this.server.log.info({ tags: [ServiceName] }, `${ServiceName} initialization`);
-        this.server.log.info({ tags: [ServiceName] }, `Initializing gpio ${this.bcm2835.name} - libgpiod version: ${gpioVersion}`);
-
         try {
-            this.server.log.info({ tags: [ServiceName] }, `Initializing plc controller`);
-            this.server.log.info({ tags: [ServiceName] }, `Initializing gpio ${this.bcm2835.name} - libgpiod version: ${gpioVersion}`);
-
+            this.server.log.info({ tags: [ServiceName] }, `Using gpio ${this.bcm2835.name} - libgpiod version: ${gpioVersion}`);
             this.server.log.info({ tags: [ServiceName] }, `Initializing tfLuna device`);
 
             this.serialPort = await this.openPort(this.plcDeviceConfig.tfLunaDevice.serialPort, this.plcDeviceConfig.tfLunaDevice.buadRate);
