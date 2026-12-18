@@ -27,7 +27,7 @@
     "license": "MIT",
     "repository": {
         "type": "git",
-        "url": "git@github.com:sseiber/RpiPlc.git"
+        "url": "git@github.com:sseiber/rpi-plc.git"
     },
     "dependencies": {
         "@fastify/autoload": "^6.3.1",

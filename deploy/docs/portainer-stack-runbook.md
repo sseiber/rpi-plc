@@ -30,7 +30,7 @@ Environment (the Pi)  →  Edge Group (deployment target)  →  Edge Stack (this
 
 | Field | Value |
 |---|---|
-| Repository URL | `https://github.com/sseiber/RpiPlc` |
+| Repository URL | `https://github.com/sseiber/rpi-plc` |
 | Repository reference | `refs/heads/main` |
 | Compose file path | `deploy/compose/docker-compose.yml` |
 | Authentication | Off — this repo is public |

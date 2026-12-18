@@ -57,7 +57,7 @@ FROM node:24-bookworm-slim AS runtime
 
 # Links the package to this repository on GHCR. Without it the package is
 # unlinked and the repo's GITHUB_TOKEN has no write access to it.
-LABEL org.opencontainers.image.source="https://github.com/sseiber/RpiPlc"
+LABEL org.opencontainers.image.source="https://github.com/sseiber/rpi-plc"
 LABEL org.opencontainers.image.description="Raspberry Pi PLC service"
 LABEL org.opencontainers.image.licenses="MIT"
 
