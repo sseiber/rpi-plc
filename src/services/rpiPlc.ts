@@ -80,18 +80,18 @@ export class RpiPlcService {
             message: 'The request succeeded'
         };
 
-        this.server.log.info({ tags: [ServiceName] }, `RpiPlc request for observe targets:\n${JSON.stringify(observeRequest.observeTargets, null, 4)})}`);
+        this.server.log.info({ tags: [ServiceName] }, `rpi-plc request for observe targets:\n${JSON.stringify(observeRequest.observeTargets, null, 4)})}`);
 
         try {
             response.succeeded = this.plcController.observe(observeRequest.observeTargets);
-            response.message = `RpiPlc request was processed with result succeeded=${response.succeeded}`;
+            response.message = `rpi-plc request was processed with result succeeded=${response.succeeded}`;
 
             this.server.log.info({ tags: [ServiceName] }, response.message);
         }
         catch (ex: any) {
             response.succeeded = false;
             response.statusCode = 500;
-            response.message = `RpiPlc request for failed with exception: ${ex.message}`;
+            response.message = `rpi-plc request for failed with exception: ${ex.message}`;
 
             this.server.log.error({ tags: [ServiceName] }, response.message);
         }
@@ -106,7 +106,7 @@ export class RpiPlcService {
             message: 'The request succeeded'
         };
 
-        this.server.log.info({ tags: [ServiceName] }, `RpiPlc request for was received`);
+        this.server.log.info({ tags: [ServiceName] }, `rpi-plc request for was received`);
 
         try {
             let message;
@@ -126,7 +126,7 @@ export class RpiPlcService {
                     // Only a Single measurement resolves with a distance
                     const distance = await this.plcController.tfMeasurementControl(controlRequest.data as ITfMeasurementAction);
                     if (distance !== undefined) {
-                        message = `RpiPlc distance measurement: ${distance}cm`;
+                        message = `rpi-plc distance measurement: ${distance}cm`;
                         response.data = {
                             distance
                         };
@@ -135,19 +135,19 @@ export class RpiPlcService {
                 }
 
                 default: {
-                    message = `RpiPlc request is not recognized`;
+                    message = `rpi-plc request is not recognized`;
                     break;
                 }
             }
 
-            response.message = message ?? `RpiPlc request was processed with result succeeded=${response.succeeded}`;
+            response.message = message ?? `rpi-plc request was processed with result succeeded=${response.succeeded}`;
 
             this.server.log.info({ tags: [ServiceName] }, response.message);
         }
         catch (ex: any) {
             response.succeeded = false;
             response.statusCode = 500;
-            response.message = `RpiPlc request failed with exception: ${ex.message}`;
+            response.message = `rpi-plc request failed with exception: ${ex.message}`;
 
             this.server.log.error({ tags: [ServiceName] }, response.message);
         }

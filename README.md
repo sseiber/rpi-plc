@@ -1,4 +1,4 @@
-# RpiPlc service
+# rpi-plc service
 
 Node.js/TypeScript PLC service for Raspberry Pi: GPIO control of a three-colour
 indicator light, TF-Luna distance sensing over serial, and a Fastify REST API.
